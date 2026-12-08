@@ -13,7 +13,7 @@ export const cookieOptions = config => ({ httpOnly: true, sameSite: 'strict', se
 export function companyEmail(input, config) {
   const email = text(input, 'Work email', 254).toLowerCase();
   const [local, domain] = email.split('@');
-  if (!/^[a-z0-9][a-z0-9._%+\-]{0,63}@[a-z0-9.-]+$/.test(email) || local.endsWith('.') || local.includes('..') || !config.domains.includes(domain)) {
+  if (!/^[a-z0-9][a-z0-9._%+\-]{0,63}@[a-z0-9.-]+$/.test(email) || local.endsWith('.') || local.includes('..') || !(config.domains.includes(domain) || (config.allowTestCom && config.localTest && /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+com$/.test(domain)))) {
     throw new ApiError(400, 'Enter an email address on an approved company domain.');
   }
   return email;

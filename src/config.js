@@ -23,6 +23,10 @@ export function loadAuthConfig(env = process.env) {
   if (smtpUrl && (!['smtp:', 'smtps:'].includes(new URL(smtpUrl).protocol) || !mailFrom)) {
     throw new Error('SMTP requires an smtp or smtps URL and MAIL_FROM.');
   }
-  if (!smtpUrl && domains.some(domain => domain !== 'pg.example')) throw new Error('Configure SMTP before using a real company domain.');
-  return { domains, origin: origin.origin, smtpUrl, mailFrom, localTest: !smtpUrl };
+  const allowTestCom = env.ALLOW_TEST_COM_EMAILS === 'true';
+  if (allowTestCom && (smtpUrl || env.NODE_ENV === 'production')) {
+    throw new Error('ALLOW_TEST_COM_EMAILS is only supported in local console-email mode.');
+  }
+  if (!smtpUrl && domains.some(domain => domain !== 'pg.example' && !(allowTestCom && domain.endsWith('.com')))) throw new Error('Configure SMTP before using a real company domain.');
+  return { domains, allowTestCom, origin: origin.origin, smtpUrl, mailFrom, localTest: !smtpUrl };
 }

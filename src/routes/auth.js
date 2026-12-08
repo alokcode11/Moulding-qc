@@ -5,7 +5,7 @@ import { activateAccount, cookieOptions, findSession, profile, requestReset, req
 export function authRoutes(config, deliver) {
   const router = Router();
   router.get('/options', (request, response) => {
-    response.json({ domains: config.domains, localTest: config.localTest });
+    response.json({ domains: config.domains, allowTestCom: config.allowTestCom, localTest: config.localTest });
   });
   router.post('/signup', limitRequests(8), async (request, response) => {
     await requestSignup(request.body, config, deliver);

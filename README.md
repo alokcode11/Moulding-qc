@@ -122,3 +122,7 @@ The draft forms cover one dimensional result and one appearance result. Completi
 The built-in ImageGen tool generated `client/public/images/moulding-cell.jpg` with this prompt:
 
 > Photorealistic editorial photo for the left panel of an industrial quality-control sign-in screen. Portrait 4:5 crop. A modern, tidy injection moulding cell in an Indian manufacturing plant, viewed from human eye level: the steel body of the large injection moulding press with its closed safety window, neatly organised production line, cool jade machine accents and subtle warm indicator light. Moody natural factory lighting, refined deep forest green and charcoal blacks, realistic brushed steel and concrete. Strong subject in the center and upper half, dark quiet lower portion for overlay text positioned by the website. No people, no writing, no logos, no watermark. Authentic factory scene, subtle photographic texture, realistic proportions.
+
+### Temporary .com test accounts
+
+For local testing only, set `ALLOW_TEST_COM_EMAILS=true` in the backend root's private .env file. Keep `COMPANY_EMAIL_DOMAINS=pg.example` or your approved domain list. With console email delivery (no SMTP_URL), valid .com addresses can sign in, sign up, or be seeded using `npm.cmd run seed:admin -- yourname@gmail.com`. Restart the backend after editing .env. Set the flag to false after testing; console activation links are not sent to real mailboxes.
