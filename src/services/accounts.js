@@ -117,7 +117,7 @@ export async function inviteDemoAccount(id, config, deliver) {
   await deliverChallenge(deliver, member._id, member.email, challenge);
 }
 
-export async function activateAccount(input) {
+export async function activateAccount(input, config) {
   const body = object(input);
   if (!isToken(body.code)) throw new ApiError(400, 'Enter a valid activation code.');
   const valid = { 'credentials.tokenDigest': digest(body.code), 'credentials.tokenExpiresAt': { $gt: new Date() },
@@ -126,7 +126,7 @@ export async function activateAccount(input) {
   if (!existing) throw new ApiError(400, 'This activation link is invalid or expired.');
 
   const invited = existing.status === 'invited';
-  const passwordHash = await hashPassword(body.password);
+  const passwordHash = await hashPassword(body.password, config?.passwordMinimum ?? 15);
   const record = await Member.findOneAndUpdate({ ...valid, _id: existing._id, version: existing.version,
     'credentials.tokenExpiresAt': { $gt: new Date() },
   }, {
@@ -151,14 +151,14 @@ export async function requestReset(input, config, deliver) {
   if (member) await deliverChallenge(deliver, member._id, email, challenge, 'reset');
 }
 
-export async function resetPassword(input) {
+export async function resetPassword(input, config) {
   const body = object(input);
   if (!isToken(body.code)) throw new ApiError(400, 'Enter a valid password reset code.');
   const valid = { ...resettable, 'credentials.tokenDigest': digest(body.code) };
   if (!await Member.exists({ ...valid, 'credentials.tokenExpiresAt': { $gt: new Date() } })) {
     throw new ApiError(400, 'This password reset link is invalid or expired.');
   }
-  const passwordHash = await hashPassword(body.password);
+  const passwordHash = await hashPassword(body.password, config?.passwordMinimum ?? 15);
   const result = await Member.updateOne({ ...valid, 'credentials.tokenExpiresAt': { $gt: new Date() } }, {
     $set: { 'credentials.passwordHash': passwordHash },
     $unset: { 'credentials.tokenDigest': '', 'credentials.tokenIssuedAt': '', 'credentials.tokenExpiresAt': '' },

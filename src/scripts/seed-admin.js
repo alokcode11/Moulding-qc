@@ -24,14 +24,14 @@ async function main() {
   const rl = createInterface({ input: process.stdin, output, terminal: true });
   let passwordHash;
   try {
-    process.stdout.write('Password (15–128 characters, hidden): ');
+    process.stdout.write(`Password (${config.auth.passwordMinimum}–128 characters, hidden): `);
     muted = true;
     const password = await rl.question('');
     process.stdout.write('\nConfirm password: ');
     const confirmation = await rl.question('');
     process.stdout.write('\n');
     if (password !== confirmation) throw new Error('Passwords do not match.');
-    passwordHash = await hashPassword(password);
+    passwordHash = await hashPassword(password, config.auth.passwordMinimum);
   } finally {
     rl.close();
   }

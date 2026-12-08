@@ -9,14 +9,14 @@ const placeholder = 'scrypt-v1:' + '0'.repeat(32) + ':' + '0'.repeat(64);
 export function validatePassword(value, minimum = 15) {
   const normalized = typeof value === 'string' ? value.normalize('NFC') : '';
   if (normalized.length > 256 || [...normalized].length < minimum || [...normalized].length > 128) {
-    throw new ApiError(400, minimum === 15 ? 'Use a password between 15 and 128 characters.' : 'Enter a valid password.');
+    throw new ApiError(400, minimum > 1 ? `Use a password between ${minimum} and 128 characters.` : 'Enter a valid password.');
   }
   return normalized;
 }
 
-export async function hashPassword(value) {
+export async function hashPassword(value, minimum = 15) {
   const salt = randomBytes(16).toString('hex');
-  const hash = await derive(validatePassword(value), salt, 32, parameters);
+  const hash = await derive(validatePassword(value, minimum), salt, 32, parameters);
   return `scrypt-v1:${salt}:${hash.toString('hex')}`;
 }
 

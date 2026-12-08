@@ -5,14 +5,14 @@ import { activateAccount, cookieOptions, findSession, profile, requestReset, req
 export function authRoutes(config, deliver) {
   const router = Router();
   router.get('/options', (request, response) => {
-    response.json({ domains: config.domains, allowTestCom: config.allowTestCom, localTest: config.localTest });
+    response.json({ domains: config.domains, allowTestCom: config.allowTestCom, localTest: config.localTest, passwordMinimum: config.passwordMinimum });
   });
   router.post('/signup', limitRequests(8), async (request, response) => {
     await requestSignup(request.body, config, deliver);
     response.status(202).json({ status: 'verification-requested' });
   });
   router.post('/activate', limitRequests(12), async (request, response) => {
-    const member = await activateAccount(request.body);
+    const member = await activateAccount(request.body, config);
     await signOut(request);
     response.clearCookie(sessionCookie, cookieOptions(config));
     response.json({ member });
@@ -28,7 +28,7 @@ export function authRoutes(config, deliver) {
     response.status(202).json({ status: 'reset-requested' });
   });
   router.post('/reset-password', limitRequests(12), async (request, response) => {
-    await resetPassword(request.body);
+    await resetPassword(request.body, config);
     await signOut(request);
     response.clearCookie(sessionCookie, cookieOptions(config));
     response.json({ status: 'password-updated' });

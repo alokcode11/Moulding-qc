@@ -16,6 +16,8 @@ function AccountForm({ mode }) {
   const [busy, setBusy] = useState(false);
   const signup = mode === 'signup';
   const password = mode === 'activate' || mode === 'reset-password';
+  const [passwordMinimum, setPasswordMinimum] = useState(6);
+  useEffect(() => { if (password) api('/auth/options').then(options => setPasswordMinimum(options.passwordMinimum ?? 15)).catch(() => {}); }, [password]);
   const title = { signup: 'Request access', activate: 'Activate account', 'forgot-password': 'Recover password', 'reset-password': 'Reset password' }[mode];
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(''); setMessage('');
@@ -29,7 +31,7 @@ function AccountForm({ mode }) {
   }
   return <main className="status"><form className="login-form" onSubmit={submit}><h2>{title}</h2>
     {signup && <><label>Full name<input name="name" required/></label><label>Plant code<input name="plantId" required placeholder="PGTL"/></label><label>Role<select name="role" required>{Object.entries(workspaces).filter(([r])=>!['superadmin','technical-owner'].includes(r)).map(([r,w])=><option value={r} key={r}>{w.title}</option>)}</select></label></>}
-    {password ? <><label>Verification code<input name="code" defaultValue={code} required/></label><label>New password<input name="password" type="password" minLength={15} autoComplete="new-password" required/></label></> : <label>Work email<input name="email" type="email" required/></label>}
+    {password ? <><label>Verification code<input name="code" defaultValue={code} required/></label><label>New password<input name="password" type="password" minLength={passwordMinimum} maxLength={128} autoComplete="new-password" required/></label></> : <label>Work email<input name="email" type="email" required/></label>}
     {error && <p role="alert" className="error">{error}</p>}{message && <p role="status">{message}</p>}
     <button disabled={busy}>{busy?'Please wait…':title}</button><Link to="/login">Back to sign in</Link></form></main>;
 }

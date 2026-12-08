@@ -28,5 +28,5 @@ export function loadAuthConfig(env = process.env) {
     throw new Error('ALLOW_TEST_COM_EMAILS is only supported in local console-email mode.');
   }
   if (!smtpUrl && domains.some(domain => domain !== 'pg.example' && !(allowTestCom && domain.endsWith('.com')))) throw new Error('Configure SMTP before using a real company domain.');
-  return { domains, allowTestCom, origin: origin.origin, smtpUrl, mailFrom, localTest: !smtpUrl };
+  return { domains, allowTestCom, passwordMinimum: smtpUrl ? 15 : 6, origin: origin.origin, smtpUrl, mailFrom, localTest: !smtpUrl };
 }

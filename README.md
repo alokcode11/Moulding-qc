@@ -29,7 +29,7 @@ Run this command from the repository root with MongoDB running:
 npm.cmd run seed:admin -- admin@pg.example "System Administrator"
 ```
 
-Enter a password of at least 15 characters twice when prompted. The password is hidden and stored as a scrypt hash. The command creates a verified active Superadmin or activates the untouched seeded demo admin; it refuses to overwrite or promote existing accounts. Use an approved company domain configured in .env. No credentials are committed to GitHub.
+Enter a password of at least 6 characters twice for local console-email testing (15 characters with SMTP configured) when prompted. The password is hidden and stored as a scrypt hash. The command creates a verified active Superadmin or activates the untouched seeded demo admin; it refuses to overwrite or promote existing accounts. Use an approved company domain configured in .env. No credentials are committed to GitHub.
 
 ### Run the React authentication client
 
