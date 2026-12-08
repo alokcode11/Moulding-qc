@@ -12,7 +12,8 @@
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
     "accounts:invite": "node --env-file-if-exists=.env src/scripts/activate-account.js invite",
     "accounts:demo": "node --env-file-if-exists=.env src/scripts/activate-account.js demo",
-    "test": "node --env-file-if-exists=.env --test --test-isolation=none"
+    "test": "node --env-file-if-exists=.env --test --test-isolation=none",
+    "seed:admin": "node --env-file-if-exists=.env src/scripts/seed-admin.js"
   },
   "dependencies": {
     "express": "5.3.0",
